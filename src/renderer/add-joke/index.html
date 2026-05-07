@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="window-drag">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="add">添加灵感</button>
+      <button class="tab-btn" data-tab="library">笑话库</button>
+    </div>
+  </div>
+
+  <!-- Tab: Add Jokes -->
+  <div class="tab-content" id="tab-add">
+    <div class="form-container">
+      <textarea
+        id="joke-input"
+        placeholder="输入冷笑话...每行一条，换行自动拆分多条录入&#10;或按系统听写快捷键（双击 Fn / Control）使用语音输入"
+      ></textarea>
+      <div class="batch-hint" id="batch-hint"></div>
+      <div class="category-buttons">
+        <button class="cat-btn selected" data-category="homophonic">谐音梗</button>
+        <button class="cat-btn" data-category="nonsensical">无厘头逻辑</button>
+        <button class="cat-btn" data-category="workplace">职场冷幽默</button>
+      </div>
+      <div class="actions">
+        <button id="btn-cancel" class="btn-secondary">取消</button>
+        <button id="btn-save" class="btn-primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Joke Library -->
+  <div class="tab-content" id="tab-library" style="display:none">
+    <div class="library-toolbar">
+      <span class="library-count" id="library-count"></span>
+      <button id="btn-refresh" class="btn-secondary">刷新</button>
+    </div>
+    <div class="library-list" id="library-list"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

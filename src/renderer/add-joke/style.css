@@ -1,0 +1,253 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  color: #c8c8c8;
+  background: transparent;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.window-drag {
+  -webkit-app-region: drag;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.tabs {
+  display: flex;
+  -webkit-app-region: no-drag;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 18px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  -webkit-app-region: no-drag;
+}
+
+.tab-btn:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tab-btn.active {
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.tab-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Add Tab --- */
+.form-container {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#joke-input {
+  width: 100%;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #d8d8d8;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 14px;
+  resize: none;
+  outline: none;
+}
+
+#joke-input:focus {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+#joke-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.batch-hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.2);
+  padding: 4px 2px 0;
+  min-height: 18px;
+}
+
+.category-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.cat-btn {
+  flex: 1;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  color: #888;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.cat-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #bbb;
+}
+
+.cat-btn.selected {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 8px 22px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #e0e0e0;
+}
+
+.btn-primary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #777;
+}
+
+.btn-secondary:hover {
+  color: #aaa;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Library Tab --- */
+.library-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.library-count {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 1px;
+}
+
+.library-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+
+.library-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.library-item:last-child {
+  border-bottom: none;
+}
+
+.library-item-text {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+.library-item-category {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.library-item-delete {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.15);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 2px 6px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.library-item-delete:hover {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.library-item.builtin .library-item-delete {
+  visibility: hidden;
+}
+
+.library-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+  justify-content: flex-end;
+}
+
+/* Scrollbar styling */
+.library-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.library-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.library-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cold-jokes",
+  "version": "1.0.0",
+  "description": "随时随地冷笑话",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "unset ELECTRON_RUN_AS_NODE && electron .",
+    "dist": "unset ELECTRON_RUN_AS_NODE && electron-builder --mac dmg"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.0"
+  }
+}
